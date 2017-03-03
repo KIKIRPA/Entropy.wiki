@@ -11,7 +11,7 @@ This document will describe the JSON-based file format as used by Entropy. In th
 # Examples
 
 Raman spectrum with a simple metadata scheme and a single dataset (shortened)
-`
+```
 {
     "type": "Raman 785nm",
     "meta": {
@@ -40,10 +40,10 @@ Raman spectrum with a simple metadata scheme and a single dataset (shortened)
         }
     }
 }
-`
+```
 
 Raman spectrum with the IRUG metadata scheme and a single dataset (shortened)
-`
+```
 {
     "type": "Raman 785nm",
     "meta": {
@@ -110,4 +110,4 @@ Raman spectrum with the IRUG metadata scheme and a single dataset (shortened)
         }
     }
 }
-`
+```
