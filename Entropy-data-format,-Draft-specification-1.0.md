@@ -1,0 +1,114 @@
+# Entropy data format
+specification v1.0 (20170303) UNFINISHED DRAFT
+
+## Introduction
+
+The main two goals of an Entropy server deployment are long-term storage of laboratory-created data and/or dissemination of these data and related metadata inherently bound to the experimental data. Both goals come with specific storage requirements for data and metadata. A long-term storage strategy requires storing (meta)data in a archival-ready format that guaranties its usability in the long term. This requires open, self-explaining and well-specified data formats, preferably human-readable. This permits the future users to open, rework and reinterpret the data at any time. If all compatible software is lost or unfunctional on future hardware, one should be able to develop a new, simple conversion tool. For the dissemination of data, immediate, efficient and complete access to the data and metadata is crucial. If users with different equipment and software set-ups need to access the same data, file formats are an issue. Open formats designed for long-term archival often can't be used in proprietary software packages. Depending on the analytical technique and the type of data, a number of semi-universal and sometimes closed formats exist that can be read by many packages. Examples of these are the Thermo/Galactic SPC format used in spectroscopic techniques and netCDF for hyphenated chromatograpic techniques. Unfortunately these formats lack a universal way of storing metadata in a well-specified manner. In most cases this means that metadata gets lost of is inaccessible when using other software packages than the one is was created with.
+
+Upon uploading data and metadata to the Entropy server, the data and its metadata will be stored in a single JSON-based file format. This format itself-explaining, open and human-readable. JSON is a web-based communication standard originaly created for JavaScript, but is nowadays well supported in any programming language. This makes a JSON-based file format ideal for both long-term archival purposes and for rendering the data and metadata on a web-based platform such as Entropy. However, the magnitude of analytical techniques, types of data that is created and metadata schemes that are required to describe sample and measurement, demand flexible specification that allow to store very diverging types of (meta)data.
+
+This document will describe the JSON-based file format as used by Entropy. In the future this specification may be further extended in order to support more types of data, although all efforts will be taken to guaranty compatibility with earlier created data files (forward compatibility). 
+
+## Examples
+
+Raman spectrum with a simple metadata scheme and a single dataset (shortened)
+`
+{
+    "type": "Raman 785nm",
+    "meta": {
+        "sample": "Pigment Red 1",
+        "instrument": "Renishaw inVia Raman microscope",
+        "parameters": "785 nm, 1mW, 1x20s",
+        "contributor": "Wim Fremout (KIK-IRPA)",
+        "samplesource": "Para red, Sigma-Aldrich"
+    },
+    "dataset": {
+        "default": {
+            "data": [
+                [
+                    113.2559,
+                    0
+                ],
+                [
+                    113.738,
+                    2.377197
+                ],
+                [
+                    114.2202,
+                    0.498962
+                ]
+            ]
+        }
+    }
+}
+`
+
+Raman spectrum with the IRUG metadata scheme and a single dataset (shortened)
+`
+{
+    "type": "Raman 785nm",
+    "meta": {
+        "sample": {
+            "name": "Pigment Red 1",
+            "class": "Beta-naphthol",
+            "colour": "Red",
+            "CI number": "C.I. 12070"
+        },
+        "instrument": {
+            "spectrometer": "Renishaw inVia Raman microscope",
+            "software": "WiRE 2.0",
+            "detector": "CCD",
+            "class": "dispersive"
+        },
+        "parameters": {
+            "source": "785 nm",
+            "power": "0.24 mW",
+            "range": "100-1800 1\/cm",
+            "data collection": "scanned",
+            "integration time": "15 sec",
+            "accumulations": "30"
+        },
+        "contributor": {
+            "analyst(s)": "Wim Fremout",
+            "institution": "Royal Institute for Cultural Heritage (KIK\/IRPA)",
+            "address": "Jubelpark 1, 1000 Brussels, Belgium",
+            "tel": "+32 2 739 68 46",
+            "fax": "+32 2 732 01 05",
+            "email": "wim.fremout@kikirpa.be"
+        },
+        "samplesource": [
+            {
+                "sample source": "Sigma-Aldrich",
+                "sample identifier": "Para red (SIAL 100994)"
+            },
+            {
+                "sample source": "Royal Institute for Cultural Heritage (KIK\/IRPA)",
+                "sample identifier": "CP#3255 (PR1 E)"
+            }
+        ],
+        "measurement": {
+            "analysisid": "22\/100907\/04",
+            "timestamp": "07\/09\/2010"
+        }
+    },
+    "jcamptemplate": "SOP_KIK_R785.dxt",
+    "dataset": {
+        "default": {
+            "data": [
+                [
+                    1800.949,
+                    312.343
+                ],
+                [
+                    1799.985,
+                    2148.543
+                ],
+                [
+                    1799.021,
+                    4328.637
+                ]
+            ]
+        }
+    }
+}
+`
