@@ -1,7 +1,6 @@
-# Entropy data format
 specification v1.0 (20170303) UNFINISHED DRAFT
 
-## Introduction
+# Introduction
 
 The main two goals of an Entropy server deployment are long-term storage of laboratory-created data and/or dissemination of these data and related metadata inherently bound to the experimental data. Both goals come with specific storage requirements for data and metadata. A long-term storage strategy requires storing (meta)data in a archival-ready format that guaranties its usability in the long term. This requires open, self-explaining and well-specified data formats, preferably human-readable. This permits the future users to open, rework and reinterpret the data at any time. If all compatible software is lost or unfunctional on future hardware, one should be able to develop a new, simple conversion tool. For the dissemination of data, immediate, efficient and complete access to the data and metadata is crucial. If users with different equipment and software set-ups need to access the same data, file formats are an issue. Open formats designed for long-term archival often can't be used in proprietary software packages. Depending on the analytical technique and the type of data, a number of semi-universal and sometimes closed formats exist that can be read by many packages. Examples of these are the Thermo/Galactic SPC format used in spectroscopic techniques and netCDF for hyphenated chromatograpic techniques. Unfortunately these formats lack a universal way of storing metadata in a well-specified manner. In most cases this means that metadata gets lost of is inaccessible when using other software packages than the one is was created with.
 
@@ -9,7 +8,7 @@ Upon uploading data and metadata to the Entropy server, the data and its metadat
 
 This document will describe the JSON-based file format as used by Entropy. In the future this specification may be further extended in order to support more types of data, although all efforts will be taken to guaranty compatibility with earlier created data files (forward compatibility). 
 
-## Examples
+# Examples
 
 Raman spectrum with a simple metadata scheme and a single dataset (shortened)
 `
