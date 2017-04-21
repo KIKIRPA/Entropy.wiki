@@ -1,0 +1,26 @@
+# Introduction
+
+These installation instructions are based on a fresh and fully updated install of Ubuntu Server 16.04.2 LTS in standard configuration and should work on any other Ubuntu 16.04.x flavor and most likely identical on more recent versions of Ubuntu. Installation on other Linux distributions is evidently possible as well - my development platform is Arch Linux and has a running instance of Entropy. Although untested, it should be possible to run Entropy on every operating system, including Windows, as long as Apache2, php7 and php-mcrypt are installed and configured. Webservers other than Apache2 should work too, as long as they support https and php.
+
+Ubuntu Server has been chosen for this guide, because of its ease of configuration. Nevertheless, some experience with Linux and the command prompt is required in order to use this guide. Apache, PHP and sendmail are packages with numerous possibilities; only those that are required for a basic usage for Entropy are covered in this guide. For more in-depth information, please see https://www.howtoforge.com/tutorial/install-apache-with-php-and-mysql-on-ubuntu-16-04-lamp and the support pages of the respective projects.
+
+This is a quick set-up guide for Entropy, based on a virgin test environment. Do not use this guide if you plan to install Entropy on a production server that runs other services within your organisation. More profound configuration might be necessary in order to run the services concurrently.
+
+# 1. Apache2
+
+To install and enable the Apache web server, run the following command from the command prompt:
+
+`# sudo apt-get -y install apache2`
+
+This installs and enables the Apache 2.4 webserver. To check if Apache is running correctly, you can direct a browser to the IP number of the Ubuntu server (use # ifconfig to find out the current IP number). The default page "Apache2 Ubuntu Default Page" should appear.
+
+For safety reasons Entropy requires HTTPS for logging in and all administrative acts. The following commands activate the SSL module in Apache and HTTPS for the default website.
+
+`# sudo a2enmod ssl`
+`# sudo a2ensite default-ssl`
+
+Restart Apache:
+
+`# sudo systemctl restart apache2`
+
+To check the HTTPS connection, direct a browser to https://{ipnumber}. You will receive an SSL warning as the SSL certificate of the server is a "self-signed" SSL certificate, this means that the browser does not trust this certificate by default and you have to accept the security warning first. After accepting the warning, you will see the apache default page again.
