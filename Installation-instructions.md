@@ -16,8 +16,8 @@ This installs and enables the Apache 2.4 webserver. To check if Apache is runnin
 
 For safety reasons Entropy requires HTTPS for logging in and all administrative acts. The following commands activate the SSL module in Apache and HTTPS for the default website.
 
-`# sudo a2enmod ssl`
-`# sudo a2ensite default-ssl`
+`# sudo a2enmod ssl
+# sudo a2ensite default-ssl`
 
 Restart Apache:
 
@@ -34,8 +34,8 @@ Remove the default landing page
 
 Install PHP, the PHP-apache module and the PHP mcrypt module
 
-`# sudo apt-get -y install php7.0 libapache2-mod-php7.0 php7.0-mcrypt`
-`# sudo systemctl restart apache2`
+`# sudo apt-get -y install php7.0 libapache2-mod-php7.0 php7.0-mcrypt
+# sudo systemctl restart apache2`
 
 # 3. Sendmail
 
@@ -45,8 +45,8 @@ Install PHP, the PHP-apache module and the PHP mcrypt module
 
 Download the latest development version of Entropy from GitHub into a temporary directory.
 
-`# mkdir ~/temp`
-`# cd ~/temp`
-`# git clone https://github.com/KIKIRPA/Entropy`
+`# mkdir ~/temp
+# cd ~/temp
+# git clone https://github.com/KIKIRPA/Entropy`
 
 (to be continued)
