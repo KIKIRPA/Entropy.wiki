@@ -10,32 +10,32 @@ This is a quick set-up guide for Entropy, based on a virgin test environment. Do
 
 To install and enable the Apache web server, run the following command from the command prompt:
 
-``# sudo apt-get -y install apache2``
+    # sudo apt-get -y install apache2
 
 This installs and enables the Apache 2.4 webserver. To check if Apache is running correctly, you can direct a browser to the IP number of the Ubuntu server (use # ifconfig to find out the current IP number). The default page "Apache2 Ubuntu Default Page" should appear.
 
 For safety reasons Entropy requires HTTPS for logging in and all administrative acts. The following commands activate the SSL module in Apache and HTTPS for the default website.
 
-``# sudo a2enmod ssl
-# sudo a2ensite default-ssl``
+    # sudo a2enmod ssl
+    # sudo a2ensite default-ssl
 
 Restart Apache:
 
-``# sudo systemctl restart apache2``
+    # sudo systemctl restart apache2
 
 To check the HTTPS connection, direct a browser to https://{ipnumber}. You will receive an SSL warning as the SSL certificate of the server is a "self-signed" SSL certificate, this means that the browser does not trust this certificate by default and you have to accept the security warning first. After accepting the warning, you will see the apache default page again.
 
 Remove the default landing page
 
-``# sudo rm /var/www/html/index.html``
+    # sudo rm /var/www/html/index.html
 
 
 # 2. PHP 7
 
 Install PHP, the PHP-apache module and the PHP mcrypt module
 
-``# sudo apt-get -y install php7.0 libapache2-mod-php7.0 php7.0-mcrypt
-# sudo systemctl restart apache2``
+    # sudo apt-get -y install php7.0 libapache2-mod-php7.0 php7.0-mcrypt
+    # sudo systemctl restart apache2
 
 # 3. Sendmail
 
@@ -45,8 +45,8 @@ Install PHP, the PHP-apache module and the PHP mcrypt module
 
 Download the latest development version of Entropy from GitHub into a temporary directory.
 
-``# mkdir ~/temp
-# cd ~/temp
-# git clone https://github.com/KIKIRPA/Entropy``
+    # mkdir ~/temp
+    # cd ~/temp
+    # git clone https://github.com/KIKIRPA/Entropy
 
 (to be continued)
