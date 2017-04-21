@@ -38,4 +38,15 @@ Install PHP, the PHP-apache module and the PHP mcrypt module
 `# sudo systemctl restart apache2`
 
 # 3. Sendmail
+
+(to be written)
+
 # 4. Entropy
+
+Download the latest development version of Entropy from GitHub into a temporary directory.
+
+`# mkdir ~/temp`
+`# cd ~/temp`
+`# git clone https://github.com/KIKIRPA/Entropy`
+
+(to be continued)
