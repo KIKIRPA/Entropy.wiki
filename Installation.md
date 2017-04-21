@@ -1,0 +1,7 @@
+# Introduction
+
+These installation instructions are based on a fresh and fully updated install of Ubuntu Server 16.04.2 LTS in standard configuration and should work on any other Ubuntu 16.04.x flavor and most likely identical on more recent versions of Ubuntu. Installation on other Linux distributions is evidently possible as well - my development platform is Arch Linux and has a running instance of Entropy. Although untested, it should be possible to run Entropy on every operating system, including Windows, as long as Apache2, php7 and php-mcrypt are installed and configured. Webservers other than Apache2 should work too, as long as they support https and php.
+
+Ubuntu Server has been chosen for this guide, because of its ease of configuration. Nevertheless, some experience with Linux and the command prompt is required in order to use this guide. Apache, PHP and sendmail are packages with numerous possibilities; only those that are required for a basic usage for Entropy are covered in this guide. For more in-depth information, please see https://www.howtoforge.com/tutorial/install-apache-with-php-and-mysql-on-ubuntu-16-04-lamp and the support pages of the respective projects.
+
+This is a quick set-up guide for Entropy, based on a virgin test environment. Do not use this guide if you plan to install Entropy on a production server that runs other services within your organisation. More profound configuration might be necessary in order to run the services concurrently.
