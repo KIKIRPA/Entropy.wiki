@@ -24,3 +24,18 @@ Restart Apache:
 `# sudo systemctl restart apache2`
 
 To check the HTTPS connection, direct a browser to https://{ipnumber}. You will receive an SSL warning as the SSL certificate of the server is a "self-signed" SSL certificate, this means that the browser does not trust this certificate by default and you have to accept the security warning first. After accepting the warning, you will see the apache default page again.
+
+Remove the default landing page
+
+`# sudo rm /var/www/html/index.html`
+
+
+# 2. PHP 7
+
+Install PHP, the PHP-apache module and the PHP mcrypt module
+
+`# sudo apt-get -y install php7.0 libapache2-mod-php7.0 php7.0-mcrypt`
+`# sudo systemctl restart apache2`
+
+# 3. Sendmail
+# 4. Entropy
