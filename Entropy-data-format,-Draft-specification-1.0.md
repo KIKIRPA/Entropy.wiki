@@ -13,21 +13,29 @@ This document will describe the JSON-based file format as used by Entropy. In th
 
 # Basic structure
 
-## unique identification "id"
+## Unique identification "id"
 
-## datatype "type"
+The id is a unique string that unambiguously identifies a measurement in the Entropy repository. Allowed characters are (lowercase [CHECK]) letters (a-z), digits and underscores. Uppercase letters will be lowercased and all other unsupported characters will be automatically replaced by underscores when importing data.
 
-## meta
+While having a "id" field is not required and is depreciated in an Entropy data file containing a single measurement, an "id" field will be required while importing data. In single measurement files, the id will be used as the file name (supplemented with the .json extension). 
 
-## units (optional, overriding existing values)
+## Datatype "type"
 
-## annotations
+The "type" field is a required string indicating the type of the data.
 
-## attachments
+The "type" field is case-insensitive and spaces and special characters are neglected when Entropy tries to identify the data type using the predefined data types in the configuration file ({Entropy installation}/data/config/datatypes.json). They are compared with the main field or any of the available alliasses. If no "type" field is present, or does not correspond to a preset, the Entropy file is invalid.
 
-## data and linkeddata         
+## Meta
 
-## options
+## Units (optional, overriding existing values)
+
+## Annotations
+
+## Attachments
+
+## Data and linkeddata         
+
+## Options
 
 # Multiple datasets
 
