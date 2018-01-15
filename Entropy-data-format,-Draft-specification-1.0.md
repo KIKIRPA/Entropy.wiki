@@ -1,4 +1,6 @@
-specification v1.0 (20170303) UNFINISHED DRAFT
+Specification v1.0 (20180115) UNFINISHED DRAFT
+
+_Note: currently Entropy does not yet fully comply with these specifications. The actual purpose of this document is to create unambiguous guidelines for future development._
 
 # Introduction
 
@@ -7,6 +9,74 @@ The main two goals of an Entropy server deployment are long-term storage of labo
 Upon uploading data and metadata to the Entropy server, the data and its metadata will be stored in a single JSON-based file format. This format itself-explaining, open and human-readable. JSON is a web-based communication standard originaly created for JavaScript, but is nowadays well supported in any programming language. This makes a JSON-based file format ideal for both long-term archival purposes and for rendering the data and metadata on a web-based platform such as Entropy. However, the magnitude of analytical techniques, types of data that is created and metadata schemes that are required to describe sample and measurement, demand flexible specification that allow to store very diverging types of (meta)data.
 
 This document will describe the JSON-based file format as used by Entropy. In the future this specification may be further extended in order to support more types of data, although all efforts will be taken to guaranty compatibility with earlier created data files (forward compatibility). 
+
+
+# Basic structure
+
+## unique identification "id"
+
+## datatype "type"
+
+## meta
+
+## units (optional, overriding existing values)
+
+## annotations
+
+## attachments
+
+## data and linkeddata         
+
+## options
+
+# Multiple datasets
+
+
+
+
+
+### full measurement structure:
+- id    (required)
+- type  (required, mapped in DATATYPES)
+- units (optional, preferably set separately for each dataset)
+    - x
+    ...
+- annotations (optional, preferably set separately for each dataset)
+- attachments
+- options (optional, entropy system parameters for import/export filters)
+    - import
+        - ascii
+    ...
+- meta  (not required, flexible structure, but advised to contain the following subsections)
+    NOTE: metadata stored on root level should not be supported any longer!
+    - sample
+    - instrument
+    - contributor
+    - ...
+- dataset   (required, subdivided in different datasets)
+    - default
+        (! should not contain an id!)
+        - type  (optional, overriding global value)
+        - meta  (optional, is merged with global meta, overriding existing values)
+        - units (optional, overriding existing values)
+        - annotations
+        - attachments
+        - data          (data xor linkeddata is required)
+        - linkeddata
+        - options   (optional, is merged with global options, overriding existing values)
+
+
+### measurement structure for a single dataset
+- id            (string: global only)
+- type          (string: override)
+- units         (array:  merge)
+- annotations   (array:  override)
+- attachments   (array:  merge)
+- options       (array:  merge)
+- meta          (array:  merge)
+- data          (array:  override)
+    OR
+- linkeddata    (string: override)
 
 # Examples
 
@@ -42,7 +112,7 @@ Raman spectrum with a simple metadata scheme and a single dataset (shortened)
 }
 ```
 
-Raman spectrum with the IRUG metadata scheme and a single dataset (shortened)
+Raman spectrum with a (simplified) IRUG metadata scheme and a single dataset (shortened)
 ```
 {
     "type": "Raman 785nm",
