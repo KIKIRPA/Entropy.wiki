@@ -1,4 +1,4 @@
-Specification v1.0 (20180115) UNFINISHED DRAFT
+Specification pre-1.0 (20180315) UNFINISHED DRAFT
 
 _Note: currently Entropy does not yet fully comply with these specifications. The actual purpose of this document is to create unambiguous guidelines for future development._
 
@@ -11,7 +11,11 @@ Upon uploading data and metadata to the Entropy server, the data and its metadat
 This document will describe the JSON-based file format as used by Entropy. In the future this specification may be further extended in order to support more types of data, although all efforts will be taken to guaranty compatibility with earlier created data files (forward compatibility). 
 
 
-# Basic structure
+# Field names
+
+
+
+# Schema for single datasets
 
 ## Unique identification "id"
 
@@ -37,13 +41,10 @@ The "type" field is case-insensitive and spaces and special characters are negle
 
 ## Options
 
-# Multiple datasets
 
+# Schema for multiple datasets
 
-
-
-
-### full measurement structure:
+## full measurement structure:
 - id    (required)
 - type  (required, mapped in DATATYPES)
 - units (optional, preferably set separately for each dataset)
