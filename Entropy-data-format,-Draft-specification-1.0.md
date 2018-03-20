@@ -11,43 +11,39 @@ Upon uploading data and metadata to the Entropy server, the data and its metadat
 This document will describe the JSON-based file format as used by Entropy. In the future this specification may be further extended in order to support more types of data, although all efforts will be taken to guaranty compatibility with earlier created data files (forward compatibility). 
 
 
-# Fields and subfields
+# Basic structure
 
 The basic structure of an Entropy data file is defined by a limited number of main fields, characterised by a field name. These main field names are:
-- type        (required; data type mapped in the datatypes configuration)
-- units       (optional)
-- annotations (optional)
-- attachments (optional)
-- options     (optional)
-- meta        (strongly advised)
-- dataset | data | datalink (required, a data file can only have one of these)
+- `type`        (required; data type mapped in the datatypes configuration)
+- `meta`        (strongly advised)
+- `license`     (optional)
+- `units`       (optional)
+- `annotations` (optional)
+- `attachments` (optional)
+- `options`     (optional)
+- `dataset` | `data` | `datalink` (required, a data file can only have one of these)
 
 Main fields can either have a discrete field value attributed to them, or contain one or more subfields, which in turn can contain values or subfields, etc. In most cases subfield will have subfield names, but this is not required, in which case Entropy will number them with integer values in the order in which they are mentioned in the data file.
 
-Field names are strings that can contain the characters a-z, A-Z, 0-9, spaces, underscores and minus signs. The `:+^` characters are not allowed. Most other characters will be accepted, but their use is highly depreciated and might break Entropy (now or in a future version). For indexing and searching, Entropy will make an abstraction of the field names to enable loose comparison. Herein the field name is lowercased and all special characters are removed; the resulting search term is only composed of the characters a-z and 0-9. As a consequence, field names "type", "Type", "TYPE" and even "t_y_p_e" are considered equal. If two Entropy data files use different variants of field names, Entropy will be able to correlate them. However, it is not allowed to use multiple field names that would translate to the same search term within the same Entropy data file [although Entropy's import module currently doesn't check against this].
+Field names are strings that can contain the characters a-z, A-Z, 0-9, spaces, underscores and minus signs. The `:+^` characters are not allowed. Most other characters will be accepted, but their use is highly depreciated and might break Entropy (now or in a future version). For indexing and searching, Entropy will make an abstraction of the field names to enable loose comparison. Herein the field name is lowercased and all special characters are removed; the resulting search term is only composed of the characters a-z and 0-9. As a consequence, field names `type`, `Type`, `TYPE` and even `t_y_p_e` are considered equal. If two Entropy data files use different variants of field names, Entropy will be able to correlate them. However, it is not allowed to use multiple field names that would translate to the same search term within the same Entropy data file [although Entropy's import module currently doesn't check against this].
 
-Despite the abstaction of field names for loose comparison, using capitals spaces and special characters in field names is nevertheless useful, because it represents the intended syntax. E.g. a field name "C.I. number" is more informative than "cinumber". Entropy will use the notation supplied in the data file (uppercasing the first character) for displaying the information, but for indexing, grouping and searching it will use the abstracted search term.
+Despite the abstaction of field names for loose comparison, using capitals spaces and special characters in field names is nevertheless useful, because it represents the intended syntax. E.g. a field name `C.I. number` is more informative than `cinumber`. Entropy will use the notation supplied in the data file (uppercasing the first character) for displaying the information, but for indexing, grouping and searching it will use the abstracted search term.
 
 **Note:**
 
-The colon, plus and caret signs are reserved characters and cannot be used in field names. Colons are used to describe a field in the hierarchical structure of an Entropy data file. E.g. the search term `meta:sample:name` is used to retrieve the sample "name", which is a subfield of "sample", which in turn is a subfield from "meta". The plus sign is used to retrieve to subfields simultaneously, e.g. `meta:sample source:0:identifier+source`, and the caret sign is used to request a specific part/format of a timestamp.
+The colon, plus and caret signs are reserved characters and cannot be used in field names. Colons are used to describe a field in the hierarchical structure of an Entropy data file. E.g. the search term `meta:sample:name` is used to retrieve the sample `name`, which is a subfield of `sample`, which in turn is a subfield from `meta`. The plus sign is used to retrieve to subfields simultaneously, e.g. `meta:sample source:0:identifier+source`, and the caret sign is used to request a specific part/format of a timestamp.
 
 
-# Schema for single datasets
+# Main fields
 
-## Unique identification "id"
+## TYPE
 
-The id is a unique string that unambiguously identifies a measurement in the Entropy repository. Allowed characters are (lowercase [CHECK]) letters (a-z), digits and underscores. Uppercase letters will be lowercased and all other unsupported characters will be automatically replaced by underscores when importing data.
+The `type` field is required and its value is string indicating the type of the data. The datatypes configuration file (usually located in %entropy installatin path%}/config/datatypes.json) defines and configures the different datatypes supported by Entropy. The abstracted value of `type` will be compared has to correspond with one of the datatypes (or one of their aliasses). If no `type` field is present, or does not correspond to a preset, the Entropy data file is invalid.
 
-While having a "id" field is not required and is depreciated in an Entropy data file containing a single measurement, an "id" field will be required while importing data. In single measurement files, the id will be used as the file name (supplemented with the .json extension). 
+## META
 
-## Datatype "type"
-
-The "type" field is a required string indicating the type of the data.
-
-The "type" field is case-insensitive and spaces and special characters are neglected when Entropy tries to identify the data type using the predefined data types in the configuration file ({Entropy installation}/data/config/datatypes.json). They are compared with the main field or any of the available alliasses. If no "type" field is present, or does not correspond to a preset, the Entropy file is invalid.
-
-## Meta
+All metadata on the measured sample, the analytical instrument used, the experimental parameters etc can be described in the `meta` field. Within this field almost any metadata scheme can be fitted by using hierarchically structured subfields. Different metadata schemes can be used for different types of data, different sources, or even on an individual base: theoretically each measurement can have its own distinct metadata schema, if that would be desired. It is highly recommended to divide the `meta` into different subfields, such as `sample` for sample description, `instrument` for the description of the analytical instrument, `parameters` for the description of the experimental parameters, etc. Each of those subfields can be further subdivided as desired. 
+The `meta` field is optional, but highly recommended.
 
 ## Units (optional, overriding existing values)
 
@@ -58,6 +54,18 @@ The "type" field is case-insensitive and spaces and special characters are negle
 ## Data and Datalink         
 
 ## Options
+
+
+
+# Schema for single datasets
+
+## Unique identification "id"
+
+The id is a unique string that unambiguously identifies a measurement in the Entropy repository. Allowed characters are (lowercase [CHECK]) letters (a-z), digits and underscores. Uppercase letters will be lowercased and all other unsupported characters will be automatically replaced by underscores when importing data.
+
+While having a "id" field is not required and is depreciated in an Entropy data file containing a single measurement, an "id" field will be required while importing data. In single measurement files, the id will be used as the file name (supplemented with the .json extension). 
+
+
 
 
 # Schema for multiple datasets
