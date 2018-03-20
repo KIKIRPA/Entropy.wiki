@@ -17,11 +17,11 @@ The basic structure of an Entropy data file is defined by a limited number of ma
 - `type`        (required; data type mapped in the datatypes configuration)
 - `meta`        (strongly advised)
 - `license`     (optional)
+- `data` | `datalink` | `dataset`(required, a data file can only have one of these)
 - `units`       (optional)
 - `annotations` (optional)
 - `attachments` (optional)
 - `options`     (optional)
-- `dataset` | `data` | `datalink` (required, a data file can only have one of these)
 
 Main fields can either have a discrete field value attributed to them, or contain one or more subfields, which in turn can contain values or subfields, etc. In most cases subfield will have subfield names, but this is not required, in which case Entropy will number them with integer values in the order in which they are mentioned in the data file.
 
@@ -38,12 +38,25 @@ The colon, plus and caret signs are reserved characters and cannot be used in fi
 
 ## TYPE
 
-The `type` field is required and its value is string indicating the type of the data. The datatypes configuration file (usually located in %entropy installatin path%}/config/datatypes.json) defines and configures the different datatypes supported by Entropy. The abstracted value of `type` will be compared has to correspond with one of the datatypes (or one of their aliasses). If no `type` field is present, or does not correspond to a preset, the Entropy data file is invalid.
+The `type` field is **required** and its value is a **string** indicating the type of the data. The datatypes configuration file (usually located in %entropy installatin path%}/config/datatypes.json) defines and configures the different datatypes supported by Entropy. The abstracted value of `type` will be compared has to correspond with one of the datatypes (or one of their aliasses). If no `type` field is present, or does not correspond to a preset, the Entropy data file is invalid. The `type` field cannot be subdivided into subfields.
 
 ## META
 
-All metadata on the measured sample, the analytical instrument used, the experimental parameters etc can be described in the `meta` field. Within this field almost any metadata scheme can be fitted by using hierarchically structured subfields. Different metadata schemes can be used for different types of data, different sources, or even on an individual base: theoretically each measurement can have its own distinct metadata schema, if that would be desired. It is highly recommended to divide the `meta` into different subfields, such as `sample` for sample description, `instrument` for the description of the analytical instrument, `parameters` for the description of the experimental parameters, etc. Each of those subfields can be further subdivided as desired. 
-The `meta` field is optional, but highly recommended.
+All metadata on the measured sample, the analytical instrument used, the experimental parameters etc can be described in the `meta` field. Within this field almost any metadata scheme can be fitted by using hierarchically structured subfields. Different metadata schemes can be used for different types of data, different sources, or even on an individual base: theoretically each measurement can have its own distinct metadata schema, if that would be desired. It is highly recommended to divide the `meta` into logical subfields, such as `sample` for sample description, `instrument` for the description of the analytical instrument, `parameters` for the description of the experimental parameters, etc. Each of those subfields can be further subdivided as desired. 
+
+The `meta` field is **optional** (but highly recommended), and its value should be **divided into subfields**.
+
+## LICENSE
+
+Entropy is about sharing knowledge and giving peers the possibility to reuse analytical data. With the `license` field the license terms can be supplied on individual measurements. License terms supplied within the Entropy data files overrule those defined in the library/repository settings, and those chosen as default license for the Entropy instance. The `license` field is **optional** and its value is a **string** (and thus cannot be subdivided). Its value, in abstracted form, will be compared to the preset licenses as defined in the configuration file (usually located in %entropy installatin path%}/config/licenses.json). This file contains layouts/formats for a number of Creative Commons licenses that will be used to display the license in a properly formatted way in different situations (html, jcamp-dx,...). Alternatively, in stead of using a preset, it is possible to write custom license terms into this field - no length restrictions, but without the possibility to have adaptive layouts, hyperlinks and images.
+
+## DATA, DATALINK, DATASET
+
+Each Entropy data file can only have a single `data`, `datalink` or `dataset` field as main field; they are mutually exclusive.
+
+The `data` field contains the numerical data of the measurement, the raw and unannotated series of numbers. The format in which these are supplied depends on the datatype. At this moment, only two-dimensional `xy` data is implemented, e.g. spectra, mass spectra, etc. In this case the data is represented as a series of couples of x and y values. The `data` field is subdivided into unnamed subfields, which in turn contain unnamed subfield with the x and y values, as floating-point numbers.
+
+Entropy and most likely the server hardware are not equiped for converting and consulting enormeous datasets. The `datalink` field is used to link to very large data cubes, in stead of including the data in the Entropy data file. Doing so, devaluates Entropy to a metadata database, merely linking to the actual datasets. As a consequence, there is no viewer for the data. This can be compensated by adding partial data, such as static images. Entropy's data view module will display the images, the metadata and the link to the complete data file. The `datalink` field must contain a (stable) URL to the data file on the same webserver or on an accessible external server. Entropy will not upload, open or convert this data, and will not check for the availability of the data file.
 
 ## Units (optional, overriding existing values)
 
@@ -51,7 +64,7 @@ The `meta` field is optional, but highly recommended.
 
 ## Attachments
 
-## Data and Datalink         
+        
 
 ## Options
 
