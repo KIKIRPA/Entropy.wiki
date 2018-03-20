@@ -30,7 +30,7 @@ Despite the abstaction of field names for loose comparison, using capitals space
 
 **Note:**
 
-The colon, plus and caret signs are reserved characters and cannot be used in field names. Colons are used to describe a field in the hierarchical structure of an Entropy data file. E.g. the search term `meta:sample:name` is used to retrieve the sample "name", which is a subfield of "sample", which in term is a subfield from "meta". The plus sign is used to retrieve to subfields simultaneously, e.g. `meta:sample source:0:identifier+source`, and the caret sign is used to request a specific part/format of a timestamp.
+The colon, plus and caret signs are reserved characters and cannot be used in field names. Colons are used to describe a field in the hierarchical structure of an Entropy data file. E.g. the search term `meta:sample:name` is used to retrieve the sample "name", which is a subfield of "sample", which in turn is a subfield from "meta". The plus sign is used to retrieve to subfields simultaneously, e.g. `meta:sample source:0:identifier+source`, and the caret sign is used to request a specific part/format of a timestamp.
 
 
 # Schema for single datasets
