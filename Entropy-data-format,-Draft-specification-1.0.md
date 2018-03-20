@@ -18,10 +18,10 @@ The basic structure of an Entropy data file is defined by a limited number of ma
 - `meta`        (strongly advised)
 - `license`     (optional)
 - `data`        (strongly advised, cannot be combined with dataset)
-- `datalink`    (optional)
-- `dataset`     (optional, cannot be combined with data and/or datalink)
+- `datalink`    (optional, cannot be combined with data and/or datalink)
+- `datasets`    (optional, cannot be combined with data and/or datalink)
 - `units`       (optional)
-- `annotations` (optional)
+- `annotations` (optional, cannot be combined with data and/or datalink)
 - `attachments` (optional)
 - `options`     (optional)
 
@@ -52,19 +52,38 @@ The `meta` field is **optional** (but highly recommended), and its value should 
 
 Entropy is about sharing knowledge and giving peers the possibility to reuse analytical data. With the `license` field the license terms can be supplied on individual measurements. License terms supplied within the Entropy data files overrule those defined in the library/repository settings, and those chosen as default license for the Entropy instance. The `license` field is **optional** and its value is a **string** (and thus cannot be subdivided). Its value, in abstracted form, will be compared to the preset licenses as defined in the configuration file (usually located in %entropy installatin path%}/config/licenses.json). This file contains layouts/formats for a number of Creative Commons licenses that will be used to display the license in a properly formatted way in different situations (html, jcamp-dx,...). Alternatively, in stead of using a preset, it is possible to write custom license terms into this field - no length restrictions, but without the possibility to have adaptive layouts, hyperlinks and images.
 
-## DATA
+## DATASETS
+
+A data file of a single measurement can contain one or more data series (or datasets). Example use cases for multiple data series can be found when the results of data transformations (baseline correction, Kubelka-Munk etc.) need to be stored on top of the original data, or chromatography with mutliple detectors recording simultaneously. It is therefore required to subdivide the `datasets` field into distinct datasets. The subfield name will be used as the descriptive name of the dataset, `Baseline corrected` is a good choice. If only one dataset is needed and no dataset name is supplied during the import/upload process, Entropy will attribute it with the name `default`, which will be hidden from the user interface.
+
+Each of the datasets must in turn be subdivided (e.g. `datasets:default:meta`). The accepted subfields are:
+- `meta`: its subfields will be merged recursively with those in the main `meta` field. If the same subfields are present in both, the dataset-specific value will overrule the common value.
+- `license`: the dataset-specific value will overrule the common value (if set)
+- `data`: the dataset-specific data series will overwrite the commonly set data series (`datasets` and `data` should not be set on root level simultaneously)
+- `datalink`: the dataset-specific value will overwrite the common value (`datasets` and `datalink` should not be set on root level simultaneously)
+- `units`: its subfields will be merged with the common units. If the same unit is define in both, the dataset-specific value will overrule the common value.
+- `annotations`: the dataset-specific value will overwrite the common value (`datasets` and `annotations` should not be set on root level simultaneously)
+- `attachments`: its subfields will be merged with the common units.
+- `options`: its subfields will be merged with the common units. If the same unit is define in both, the dataset-specific value will overrule the common value.
+
+**Note:** Currently the only supported way of storing a single dataset in an Entropy data file is defining a dataset within `dataset`, containing `data`, `datalink`, `units`, `annotations` and `attachements` subfields. In a future version of Entropy, it will be possible to set these subfields as main fields instead (see below), thus eliminating the extra complexity of having a `dataset:default`.
+
+## DATA (future)
 
 The `data` field contains the numerical data of the measurement, the raw and unannotated series of numbers. The format in which these are supplied depends on the ´viewer´ property of the datatype, as defined in the datatypes configuration file. At this moment, only two viewers are implemented or planned: two-dimensional `xy` data (e.g. spectra, mass spectra, etc) and `images`. 
-- The `xy` viewer expects data represented as a series of couples of x and y values. In practice, the `data` field is subdivided into unnamed subfields, which in turn contain unnamed subfield with the x and y values, as floating-point numbers.
+- The `xy` viewer expects data represented as a series of couples of x and y values. In practice, the `data` field is subdivided into unnamed subfields, which in turn contain unnamed subfield with the x and y values, as floating-point numbers. 
+   **Note:** It would be advisable to support named subfields (`x` and `y`) as well. Also alternative ways of storing these data should be considered: e.g. separate `x` and `y` series, with the possibility to store a common `x` series in the main `data` field and distinct `y` series in different datasets. Or more compact formats (like those in described in the JCAMP-DX specifications)
 - The `images` viewer expects an list (unnamed subfields) of images, uploaded by/into Entropy.
 
-The `data` field is **optional** (but highly recommended), but **cannot be used as a main field in conjuction with a `dataset` field**.
+The `data` field is **optional** (but highly recommended), but **cannot be used as a main field in conjuction with a `dataset` field** (if set on both levels, the dataset-specific values will be used).
 
-## DATALINK
+## DATALINK (future)
 
 Entropy and most likely the server hardware are not equiped for converting and consulting enormeous datasets. The `datalink` field is used to link to very large data cubes, instead of including the data in the Entropy data file. This **optional** field must contain a (stable) **URL to the data file** located on the same webserver or on an accessible external server. Entropy will not upload, open or convert this data, and will not check for the availability of the data file.
 
 Using `datalink` devaluates Entropy to a metadata database, merely linking to the actual datasets. Since Entropy will not open the linked data files, there is no viewer for previewing the complete data on the web interface. This can be compensated by adding partial data into `data`, such as an extracted twodimensional graphic or one or more images. Entropy's data view page will display the images, the metadata and the link to the complete data file.
+
+This field **cannot be used as a main field in conjuction with a `dataset` field**. (if set on both levels, the dataset-specific value will be used)
 
 ## UNITS
 
@@ -72,87 +91,45 @@ The `units` field allows to define the units of the data. The format in which th
 
 While uploading data in the import module, Entropy will try to correlate eventually supplied names to those in the datatypes configuration file, if not found, or not set, Entropy will add the default axis names to the data file.
 
-The `data` field is **optional**. It is highly recommended in case a `data` main field with numerical information is set. It is however depreciated in case a `dataset` field is present; in this case, it is highly recommended to store the `units` as a subfield in each of the datasets separately.
+The `data` field is **optional**. It is highly recommended in case a `data` main field with numerical information is set. It is however depreciated in case a `dataset` field is present; in this case, it is recommended to store the `units` as a subfield in each of the datasets separately. If units are defined on both levels, they will be merged, and in case the same unit is defined in both, the dataset-specific unit will overrule the common value.
 
-## ANNOTATIONS
+## ANNOTATIONS (future - untested preview)
 
 Future versions of Entropy will have to possibility to store and display annotations of the data, e.g. peak attributions in spectra. These can be stored in the `annotations` field; the format depends on the ´viewer´ property of the datatype, as defined in the datatypes configuration file.
 
 An untested implementation is available for the `xy` viewer. Annotations are stored as a list of unnamed fields, subdivided in `x`, `shortText` and optionally `text` fields. These subfield contain respectively a floating point numerical value where the annotation label should be displayed on the graph, short text that will be displayed on the label, and a longer text that will be displayed when hoovering over the label.
 
-The `annotations` field is **optional**, and will be overruled by eventual `annotations` subfields present in datasets.  
+The `annotations` field is **optional**, and **cannot be used as a main field in conjuction with a `dataset` field** (if set on both levels, dataset-specific annotations will be used).  
 
-## ATTACHEMENTS
+## ATTACHEMENTS (future)
 
+Future versions of Entropy will have the possibility to store attachments, such as binary files and supporting information (pdf, word files etc.). It will be possible to store links to these uploaded files as an unnamed list of subfields in the `attachements` field. This main field is **optional**, and attachments defined in individual datasets will be merged with this list.
 
-
-## DATASET
-
-
+**Note:** currently the `attachements` field are not yet supported. Attachements (currently named 'binary files') can be uploaded and stored whitin Entropy. These files are not linked from within the Entropy data files, but stored in a directory with the same `id`. 
 
 ## OPTIONS
 
+The `options` field and enables to pass options to specific Entropy components (e.g. import and export convertors, viewers) on a measurement-specific level. E.g. `options:export:jcampdx:templatefile` can be used to define a custom-made template to be used for exporting to JCAMP-DX format. This field is **optional** and contains a hierarchically structured set of subfields.
+
+In case `options` are defined on both main and dataset-specific level, they will be merged recursively. If the same subfields are defined on both levels, the dataset-specific values will overrule the common values.
 
 
-# Schema for single datasets
+# ID Unique identifier
 
-## Unique identification "id"
+The `id` is a unique string that unambiguously identifies a measurement in the Entropy repository. Allowed characters are (lowercase) letters (a-z), digits and underscores. Uppercase letters will be lowercased and all other unsupported characters will be automatically replaced by underscores when importing data.
 
-The id is a unique string that unambiguously identifies a measurement in the Entropy repository. Allowed characters are (lowercase [CHECK]) letters (a-z), digits and underscores. Uppercase letters will be lowercased and all other unsupported characters will be automatically replaced by underscores when importing data.
+While having a `id` field is not required and is depreciated in an Entropy data file containing a single measurement, an `id` field will be required while importing data. In single measurement files, the unique identifier will be used as the file name (supplemented with the .json extension). 
 
-While having a "id" field is not required and is depreciated in an Entropy data file containing a single measurement, an "id" field will be required while importing data. In single measurement files, the id will be used as the file name (supplemented with the .json extension). 
-
-
+**Note:** in the future multi-measurement data files might be supported, if there is a practical use for it. Herein the `id` will be used as the main field names, containing the whole hierarchical field structure as described above.
 
 
-# Schema for multiple datasets
-
-## full measurement structure:
-- id    (required)
-- type  (required, mapped in DATATYPES)
-- units (optional, preferably set separately for each dataset)
-    - x
-    ...
-- annotations (optional, preferably set separately for each dataset)
-- attachments
-- options (optional, entropy system parameters for import/export filters)
-    - import
-        - ascii
-    ...
-- meta  (not required, flexible structure, but advised to contain the following subsections)
-    NOTE: metadata stored on root level should not be supported any longer!
-    - sample
-    - instrument
-    - contributor
-    - ...
-- dataset   (required, subdivided in different datasets)
-    - default
-        (! should not contain an id!)
-        - type  (optional, overriding global value)
-        - meta  (optional, is merged with global meta, overriding existing values)
-        - units (optional, overriding existing values)
-        - annotations
-        - attachments
-        - data          (data xor datalink is required)
-        - datalink
-        - options   (optional, is merged with global options, overriding existing values)
 
 
-### measurement structure for a single dataset
-- id            (string: global only)
-- type          (string: override)
-- units         (array:  merge)
-- annotations   (array:  override)
-- attachments   (array:  merge)
-- options       (array:  merge)
-- meta          (array:  merge)
-- data          (array:  override)
-    OR
-- linkeddata    (string: override)
 
 # Examples
 
-Raman spectrum with a simple metadata scheme and a single dataset (shortened)
+## Raman spectrum with a simple metadata scheme and a single dataset (shortened)
+
 ```
 {
     "type": "Raman 785nm",
@@ -161,9 +138,9 @@ Raman spectrum with a simple metadata scheme and a single dataset (shortened)
         "instrument": "Renishaw inVia Raman microscope",
         "parameters": "785 nm, 1mW, 1x20s",
         "contributor": "Wim Fremout (KIK-IRPA)",
-        "samplesource": "Para red, Sigma-Aldrich"
+        "sample source": "Para red, Sigma-Aldrich"
     },
-    "dataset": {
+    "datasets": {
         "default": {
             "data": [
                 [
@@ -184,7 +161,8 @@ Raman spectrum with a simple metadata scheme and a single dataset (shortened)
 }
 ```
 
-Raman spectrum with a (simplified) IRUG metadata scheme and a single dataset (shortened)
+## Raman spectrum with a (simplified) IRUG-like metadata scheme and a single dataset (shortened)
+
 ```
 {
     "type": "Raman 785nm",
@@ -217,7 +195,7 @@ Raman spectrum with a (simplified) IRUG metadata scheme and a single dataset (sh
             "fax": "+32 2 732 01 05",
             "email": "wim.fremout@kikirpa.be"
         },
-        "samplesource": [
+        "samples ource": [
             {
                 "sample source": "Sigma-Aldrich",
                 "sample identifier": "Para red (SIAL 100994)"
@@ -232,8 +210,7 @@ Raman spectrum with a (simplified) IRUG metadata scheme and a single dataset (sh
             "timestamp": "07\/09\/2010"
         }
     },
-    "jcamptemplate": "SOP_KIK_R785.dxt",
-    "dataset": {
+    "datasets": {
         "default": {
             "data": [
                 [
