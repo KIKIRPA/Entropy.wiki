@@ -17,7 +17,9 @@ The basic structure of an Entropy data file is defined by a limited number of ma
 - `type`        (required; data type mapped in the datatypes configuration)
 - `meta`        (strongly advised)
 - `license`     (optional)
-- `data` | `datalink` | `dataset`(required, a data file can only have one of these)
+- `data`        (strongly advised, cannot be combined with dataset)
+- `datalink`    (optional)
+- `dataset`     (optional, cannot be combined with data and/or datalink)
 - `units`       (optional)
 - `annotations` (optional)
 - `attachments` (optional)
@@ -50,23 +52,45 @@ The `meta` field is **optional** (but highly recommended), and its value should 
 
 Entropy is about sharing knowledge and giving peers the possibility to reuse analytical data. With the `license` field the license terms can be supplied on individual measurements. License terms supplied within the Entropy data files overrule those defined in the library/repository settings, and those chosen as default license for the Entropy instance. The `license` field is **optional** and its value is a **string** (and thus cannot be subdivided). Its value, in abstracted form, will be compared to the preset licenses as defined in the configuration file (usually located in %entropy installatin path%}/config/licenses.json). This file contains layouts/formats for a number of Creative Commons licenses that will be used to display the license in a properly formatted way in different situations (html, jcamp-dx,...). Alternatively, in stead of using a preset, it is possible to write custom license terms into this field - no length restrictions, but without the possibility to have adaptive layouts, hyperlinks and images.
 
-## DATA, DATALINK, DATASET
+## DATA
 
-Each Entropy data file can only have a single `data`, `datalink` or `dataset` field as main field; they are mutually exclusive.
+The `data` field contains the numerical data of the measurement, the raw and unannotated series of numbers. The format in which these are supplied depends on the ´viewer´ property of the datatype, as defined in the datatypes configuration file. At this moment, only two viewers are implemented or planned: two-dimensional `xy` data (e.g. spectra, mass spectra, etc) and `images`. 
+- The `xy` viewer expects data represented as a series of couples of x and y values. In practice, the `data` field is subdivided into unnamed subfields, which in turn contain unnamed subfield with the x and y values, as floating-point numbers.
+- The `images` viewer expects an list (unnamed subfields) of images, uploaded by/into Entropy.
 
-The `data` field contains the numerical data of the measurement, the raw and unannotated series of numbers. The format in which these are supplied depends on the datatype. At this moment, only two-dimensional `xy` data is implemented, e.g. spectra, mass spectra, etc. In this case the data is represented as a series of couples of x and y values. The `data` field is subdivided into unnamed subfields, which in turn contain unnamed subfield with the x and y values, as floating-point numbers.
+The `data` field is **optional** (but highly recommended), but **cannot be used as a main field in conjuction with a `dataset` field**.
 
-Entropy and most likely the server hardware are not equiped for converting and consulting enormeous datasets. The `datalink` field is used to link to very large data cubes, in stead of including the data in the Entropy data file. Doing so, devaluates Entropy to a metadata database, merely linking to the actual datasets. As a consequence, there is no viewer for the data. This can be compensated by adding partial data, such as static images. Entropy's data view module will display the images, the metadata and the link to the complete data file. The `datalink` field must contain a (stable) URL to the data file on the same webserver or on an accessible external server. Entropy will not upload, open or convert this data, and will not check for the availability of the data file.
+## DATALINK
 
-## Units (optional, overriding existing values)
+Entropy and most likely the server hardware are not equiped for converting and consulting enormeous datasets. The `datalink` field is used to link to very large data cubes, instead of including the data in the Entropy data file. This **optional** field must contain a (stable) **URL to the data file** located on the same webserver or on an accessible external server. Entropy will not upload, open or convert this data, and will not check for the availability of the data file.
 
-## Annotations
+Using `datalink` devaluates Entropy to a metadata database, merely linking to the actual datasets. Since Entropy will not open the linked data files, there is no viewer for previewing the complete data on the web interface. This can be compensated by adding partial data into `data`, such as an extracted twodimensional graphic or one or more images. Entropy's data view page will display the images, the metadata and the link to the complete data file.
 
-## Attachments
+## UNITS
 
-        
+The `units` field allows to define the units of the data. The format in which these are supplied depends on the ´viewer´ property of the datatype, as defined in the datatypes configuration file. For `xy` data, the units should be supplied as subfields for the x and y axis containing the names for those axes. Ideally the axis names correspond to the json axis names in the datatypes configuration file, but will search in the other synonyms too. If not found, or if no `units` field is present, Entropy will display the default axis names defined in the datatypes configuration file.
 
-## Options
+While uploading data in the import module, Entropy will try to correlate eventually supplied names to those in the datatypes configuration file, if not found, or not set, Entropy will add the default axis names to the data file.
+
+The `data` field is **optional**. It is highly recommended in case a `data` main field with numerical information is set. It is however depreciated in case a `dataset` field is present; in this case, it is highly recommended to store the `units` as a subfield in each of the datasets separately.
+
+## ANNOTATIONS
+
+Future versions of Entropy will have to possibility to store and display annotations of the data, e.g. peak attributions in spectra. These can be stored in the `annotations` field; the format depends on the ´viewer´ property of the datatype, as defined in the datatypes configuration file.
+
+An untested implementation is available for the `xy` viewer. Annotations are stored as a list of unnamed fields, subdivided in `x`, `shortText` and optionally `text` fields. These subfield contain respectively a floating point numerical value where the annotation label should be displayed on the graph, short text that will be displayed on the label, and a longer text that will be displayed when hoovering over the label.
+
+The `annotations` field is **optional**, and will be overruled by eventual `annotations` subfields present in datasets.  
+
+## ATTACHEMENTS
+
+
+
+## DATASET
+
+
+
+## OPTIONS
 
 
 
