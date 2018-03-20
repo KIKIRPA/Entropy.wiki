@@ -1,4 +1,4 @@
-Specification pre-1.0 (20180315) UNFINISHED DRAFT
+Specification pre-1.0 (20180320) UNFINISHED DRAFT
 
 _Note: currently Entropy does not yet fully comply with these specifications. The actual purpose of this document is to create unambiguous guidelines for future development._
 
@@ -55,7 +55,7 @@ The "type" field is case-insensitive and spaces and special characters are negle
 
 ## Attachments
 
-## Data and linkeddata         
+## Data and Datalink         
 
 ## Options
 
@@ -88,8 +88,8 @@ The "type" field is case-insensitive and spaces and special characters are negle
         - units (optional, overriding existing values)
         - annotations
         - attachments
-        - data          (data xor linkeddata is required)
-        - linkeddata
+        - data          (data xor datalink is required)
+        - datalink
         - options   (optional, is merged with global options, overriding existing values)
 
 
