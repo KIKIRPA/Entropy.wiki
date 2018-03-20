@@ -11,8 +11,26 @@ Upon uploading data and metadata to the Entropy server, the data and its metadat
 This document will describe the JSON-based file format as used by Entropy. In the future this specification may be further extended in order to support more types of data, although all efforts will be taken to guaranty compatibility with earlier created data files (forward compatibility). 
 
 
-# Field names
+# Fields and subfields
 
+The basic structure of an Entropy data file is defined by a limited number of main fields, characterised by a field name. These main field names are:
+- type        (required; data type mapped in the datatypes configuration)
+- units       (optional)
+- annotations (optional)
+- attachments (optional)
+- options     (optional)
+- meta        (strongly advised)
+- dataset | data | datalink (required, a data file can only have one of these)
+
+Main fields can either have a discrete field value attributed to them, or contain one or more subfields, which in turn can contain values or subfields, etc. In most cases subfield will have subfield names, but this is not required, in which case Entropy will number them with integer values in the order in which they are mentioned in the data file.
+
+Field names are strings that can contain the characters a-z, A-Z, 0-9, spaces, underscores and minus signs. The `:+^` characters are not allowed. Most other characters will be accepted, but their use is highly depreciated and might break Entropy (now or in a future version). For indexing and searching, Entropy will make an abstraction of the field names to enable loose comparison. Herein the field name is lowercased and all special characters are removed; the resulting search term is only composed of the characters a-z and 0-9. As a consequence, field names "type", "Type", "TYPE" and even "t_y_p_e" are considered equal. If two Entropy data files use different variants of field names, Entropy will be able to correlate them. However, it is not allowed to use multiple field names that would translate to the same search term within the same Entropy data file [although Entropy's import module currently doesn't check against this].
+
+Despite the abstaction of field names for loose comparison, using capitals spaces and special characters in field names is nevertheless useful, because it represents the intended syntax. E.g. a field name "C.I. number" is more informative than "cinumber". Entropy will use the notation supplied in the data file (uppercasing the first character) for displaying the information, but for indexing, grouping and searching it will use the abstracted search term.
+
+**Note:**
+
+The colon, plus and caret signs are reserved characters and cannot be used in field names. Colons are used to describe a field in the hierarchical structure of an Entropy data file. E.g. the search term `meta:sample:name` is used to retrieve the sample "name", which is a subfield of "sample", which in term is a subfield from "meta". The plus sign is used to retrieve to subfields simultaneously, e.g. `meta:sample source:0:identifier+source`, and the caret sign is used to request a specific part/format of a timestamp.
 
 
 # Schema for single datasets
