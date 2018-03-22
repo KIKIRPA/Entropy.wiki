@@ -1,4 +1,4 @@
-Specification pre-1.0 (20180320) UNFINISHED DRAFT
+Specification 1.0 (20180322)
 
 _Note: currently Entropy does not yet fully comply with these specifications. The actual purpose of this document is to create unambiguous guidelines for future development._
 
