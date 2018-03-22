@@ -57,6 +57,7 @@ Entropy is about sharing knowledge and giving peers the possibility to reuse ana
 A data file of a single measurement can contain one or more data series (or datasets). Example use cases for multiple data series can be found when the results of data transformations (baseline correction, Kubelka-Munk etc.) need to be stored on top of the original data, or chromatography with mutliple detectors recording simultaneously. It is therefore required to subdivide the `datasets` field into distinct datasets. The subfield name will be used as the descriptive name of the dataset, `Baseline corrected` is a good choice. If only one dataset is needed and no dataset name is supplied during the import/upload process, Entropy will attribute it with the name `default`, which will be hidden from the user interface.
 
 Each of the datasets must in turn be subdivided (e.g. `datasets:default:meta`). The accepted subfields are:
+- `type`: the dataset-specific value will overwrite the common value
 - `meta`: its subfields will be merged recursively with those in the main `meta` field. If the same subfields are present in both, the dataset-specific value will overrule the common value.
 - `license`: the dataset-specific value will overrule the common value (if set)
 - `data`: the dataset-specific data series will overwrite the commonly set data series (`datasets` and `data` should not be set on root level simultaneously)
