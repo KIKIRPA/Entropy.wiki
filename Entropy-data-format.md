@@ -1,6 +1,14 @@
-Specification 1.0 (20180322)
+**Specification 1.0.1**
+
+Changelog:
+2018-03-22 v1.0
+2018-03-29 v1.0.1: correcting some typographical errors
 
 _Note: currently Entropy does not yet fully comply with these specifications. The actual purpose of this document is to create unambiguous guidelines for future development._
+
+
+***
+
 
 # Introduction
 
@@ -67,7 +75,7 @@ Each of the datasets must in turn be subdivided (e.g. `datasets:default:meta`). 
 - `attachments`: its subfields will be merged with the common units.
 - `options`: its subfields will be merged with the common units. If the same unit is define in both, the dataset-specific value will overrule the common value.
 
-**Note:** Currently the only supported way of storing a single dataset in an Entropy data file is defining a dataset within `dataset`, containing `data`, `datalink`, `units`, `annotations` and `attachements` subfields. In a future version of Entropy, it will be possible to set these subfields as main fields instead (see below), thus eliminating the extra complexity of having a `dataset:default`.
+**Note:** Currently the only supported way of storing a single dataset in an Entropy data file is defining a dataset within `dataset`, containing `data`, `datalink`, `units`, `annotations` and `attachments` subfields. In a future version of Entropy, it will be possible to set these subfields as main fields instead (see below), thus eliminating the extra complexity of having a `dataset:default`.
 
 ## DATA (future)
 
@@ -102,11 +110,11 @@ An untested implementation is available for the `xy` viewer. Annotations are sto
 
 The `annotations` field is **optional**, and **cannot be used as a main field in conjuction with a `dataset` field** (if set on both levels, dataset-specific annotations will be used).  
 
-## ATTACHEMENTS (future)
+## ATTACHMENTS (future)
 
-Future versions of Entropy will have the possibility to store attachments, such as binary files and supporting information (pdf, word files etc.). It will be possible to store links to these uploaded files as an unnamed list of subfields in the `attachements` field. This main field is **optional**, and attachments defined in individual datasets will be merged with this list.
+Future versions of Entropy will have the possibility to store attachments, such as binary files and supporting information (pdf, word files etc.). It will be possible to store links to these uploaded files as an unnamed list of subfields in the `attachments` field. This main field is **optional**, and attachments defined in individual datasets will be merged with this list.
 
-**Note:** currently the `attachements` field are not yet supported. Attachements (currently named 'binary files') can be uploaded and stored whitin Entropy. These files are not linked from within the Entropy data files, but stored in a directory with the same `id`. 
+**Note:** currently the `attachments` field are not yet supported. Attachments (currently named 'binary files' or 'supplementary files') can be uploaded and stored within Entropy. These files are not linked from within the Entropy data files, but stored in a directory with the same `id`. 
 
 ## OPTIONS
 
