@@ -31,11 +31,11 @@ Remove the default landing page
 
 If your server is accessible from the internet, it is strongly advised to implement a trusted SSL certificate. [Let's Encrypt](https://letsencrypt.org/) offers free certificates. This [tutorial](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04) is a good reference.
 
-# 2. PHP 7
+# 2. PHP 7.2
 
 Install PHP, the PHP-apache module and the PHP mcrypt module
 
-    # sudo apt-get -y install php7.0 libapache2-mod-php7.0 php7.0-mcrypt
+    # sudo apt-get -y install php libapache2-mod-php
     # sudo systemctl restart apache2
 
 # 3. Sendmail
