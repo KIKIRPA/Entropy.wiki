@@ -10,7 +10,7 @@ This is a quick set-up guide for Entropy, based on a virgin test environment. Do
 
 To install and enable the Apache web server, run the following command from the command prompt:
 
-    # sudo apt-get -y install apache2
+    # sudo apt install apache2
 
 This installs and enables the Apache 2.4 webserver. To check if Apache is running correctly, you can direct a browser to the IP number of the Ubuntu server (use # ifconfig to find out the current IP number). The default page "Apache2 Ubuntu Default Page" should appear.
 
@@ -33,14 +33,16 @@ If your server is accessible from the internet, it is strongly advised to implem
 
 # 2. PHP 7.2
 
-Install PHP, the PHP-apache module and the PHP mcrypt module
+Install PHP and the PHP-apache module
 
-    # sudo apt-get -y install php libapache2-mod-php
+    # sudo apt install php libapache2-mod-php
     # sudo systemctl restart apache2
 
-# 3. Sendmail
+# 3. E-mail (optional)
 
-(to be written)
+Entropy sends out e-mails for several reasons: alerts to the system administrator, 2-factor login codes to users (if enabled)... This step is optional - Entropy will work without - but highly recommended in order to be notified of errors or possible security threats. The installation of a full-option SMTP server is outside the scope of this installation instructions, and is most likely not wanted on a web server.
+
+    # sudo apt install postfix
 
 # 4. Entropy
 
