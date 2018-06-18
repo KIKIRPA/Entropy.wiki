@@ -1,8 +1,9 @@
-**Specification 1.0.1**
+**Specification 1.1**
 
 Changelog:
 * 2018-03-22 v1.0
 * 2018-03-29 v1.0.1: correcting some typographical errors
+* 2018-06-18 v1.1: images data accepts wildcards + corrections
 
 _Note: currently Entropy does not yet fully comply with these specifications. The actual purpose of this document is to create unambiguous guidelines for future development._
 
