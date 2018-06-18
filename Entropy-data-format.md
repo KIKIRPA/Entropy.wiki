@@ -82,9 +82,9 @@ Each of the datasets must in turn be subdivided (e.g. `datasets:default:meta`). 
 The `data` field contains the numerical data of the measurement, the raw and unannotated series of numbers. The format in which these are supplied depends on the ´viewer´ property of the datatype, as defined in the datatypes configuration file. At this moment, only two viewers are implemented or planned: two-dimensional `xy` data (e.g. spectra, mass spectra, etc) and `images`. 
 - The `xy` viewer expects data represented as a series of couples of x and y values. In practice, the `data` field is subdivided into unnamed subfields, which in turn contain unnamed subfield with the x and y values, as floating-point numbers. 
    **Note:** It would be advisable to support named subfields (`x` and `y`) as well. Also alternative ways of storing these data should be considered: e.g. separate `x` and `y` series, with the possibility to store a common `x` series in the main `data` field and distinct `y` series in different datasets. Or more compact formats (like those in described in the JCAMP-DX specifications)
-- The `images` viewer expects an list (unnamed subfields) of images, uploaded by/into Entropy.
+- The `images` viewer expects an (named or unnamed subfields) list of images. The values can be file paths relative to the storage directory, which is a system-wide setting of Entropy, or a HTTP(S) URL to the same or an external web server. It is possible to use wildcards (* and ?) in the path; this can be used to add a whole series of images in a single entry.
 
-The `data` field is **optional** (but highly recommended), but **cannot be used as a main field in conjuction with a `dataset` field** (if set on both levels, the dataset-specific values will be used).
+The `data` field is **optional** (but highly recommended), but **cannot be used as a main field in conjunction with a `dataset` field** (if set on both levels, the dataset-specific values will be used).
 
 ## DATALINK (future)
 
