@@ -87,7 +87,7 @@ The `data` field contains the numerical data of the measurement, the raw and una
 
 The `data` field is **optional** (but highly recommended), but **cannot be used as a main field in conjunction with a `dataset` field** (if set on both levels, the dataset-specific values will be used).
 
-## DATALINK (future)
+## DATALINK
 
 Entropy and most likely the server hardware are not equipped for converting and consulting enormous datasets. The `datalink` field is used to link to very large data cubes, instead of including the data in the Entropy data file. This **optional** field must contain a (stable) **URL to the data file** located on the same web server or on an accessible external server. Entropy will not upload, open or convert this data, and will not check for the availability of the data file.
 
