@@ -199,11 +199,11 @@ While having a `id` field is not required and is depreciated in an Entropy data 
         },
         "contributor": {
             "analyst(s)": "Wim Fremout",
-            "institution": "Royal Institute for Cultural Heritage (KIK\/IRPA)",
+            "institution": "Royal Institute for Cultural Heritage",
             "address": "Jubelpark 1, 1000 Brussels, Belgium",
             "tel": "+32 2 739 68 46",
             "fax": "+32 2 732 01 05",
-            "email": "wim.fremout@kikirpa.be"
+            "email": "w...@kikirpa.be"
         },
         "sample source": [
             {
@@ -211,7 +211,7 @@ While having a `id` field is not required and is depreciated in an Entropy data 
                 "sample identifier": "Para red (SIAL 100994)"
             },
             {
-                "sample source": "Royal Institute for Cultural Heritage (KIK\/IRPA)",
+                "sample source": "Royal Institute for Cultural Heritage",
                 "sample identifier": "CP#3255 (PR1 E)"
             }
         ],
