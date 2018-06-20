@@ -49,7 +49,7 @@ The colon, plus and caret signs are reserved characters and cannot be used in fi
 
 ## TYPE
 
-The `type` field is **required** and its value is a **string** indicating the type of the data. The datatypes configuration file (usually located in %entropy installation path%}/config/datatypes.json) defines and configures the different datatypes supported by Entropy. The abstracted value of `type` will be compared has to correspond with one of the datatypes (or one of their aliases). If no `type` field is present, or does not correspond to a preset, the Entropy data file is invalid. The `type` field cannot be subdivided into subfields.
+The `type` field is **required** and its value is a **string** indicating the type of the data. The datatypes configuration file (usually located in %entropy installation path%}/config/datatypes.json) defines and configures the different datatypes supported by Entropy. The abstracted value of `type` will be compared has to correspond with one of the datatypes (or one of their aliases). If no `type` field is present, or does not correspond to a predefined value, the Entropy data file is invalid. The `type` field cannot be subdivided into subfields.
 
 ## META
 
@@ -59,7 +59,7 @@ The `meta` field is **optional** (but highly recommended), and its value should 
 
 ## LICENSE
 
-Entropy is about sharing knowledge and giving peers the possibility to reuse analytical data. With the `license` field the license terms can be supplied on individual measurements. License terms supplied within the Entropy data files overrule those defined in the library/repository settings, and those chosen as default license for the Entropy instance. The `license` field is **optional** and its value is a **string** (and thus cannot be subdivided). Its value, in abstracted form, will be compared to the preset licenses as defined in the configuration file (usually located in %entropy installation path%}/config/licenses.json). This file contains layouts/formats for a number of Creative Commons licenses that will be used to display the license in a properly formatted way in different situations (html, jcamp-dx,...). Alternatively, in stead of using a preset, it is possible to write custom license terms into this field - no length restrictions, but without the possibility to have adaptive layouts, hyperlinks and images.
+Entropy is about sharing knowledge and giving peers the possibility to reuse analytical data. With the `license` field the license terms can be supplied on individual measurements. License terms supplied within the Entropy data files overrule those defined in the library/repository settings, and those chosen as default license for the Entropy instance. The `license` field is **optional** and its value is a **string** (and thus cannot be subdivided). Its value, in abstracted form, will be compared to the predefined licenses in the configuration file (usually located in %entropy installation path%}/config/licenses.json). This file contains layouts/formats for a number of Creative Commons licenses that will be used to display the license in a properly formatted way in different situations (html, jcamp-dx,...). Alternatively, instead of using a predefined value, it is possible to write custom license terms into this field - no length restrictions, but without the possibility to have adaptive layouts, hyperlinks and images.
 
 ## DATASETS
 
