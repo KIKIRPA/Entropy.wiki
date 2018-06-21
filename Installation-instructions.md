@@ -65,7 +65,7 @@ The setup script will guide you through the installation and configuration. Defa
 
 After this installation, Entropy should be fully functional.
 
-# 4. Testing: connect the Entropy server
+# 4. Testing: connect to the Entropy server
 
 You can try to connect to Entropy from another computer connected to the same network. If the Entropy server has not been configured for DNS, you will need to point your browser to the IP address of the Entropy server, e.g. "https://192.168.0.5". To find this IP address, the following command on the server will give you one or more addresses.
 
