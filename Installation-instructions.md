@@ -44,15 +44,21 @@ Entropy sends out e-mails for several reasons: alerts to the system administrato
 
 # 4. Entropy
 
-Download the latest development version of Entropy from GitHub into a temporary directory.
+Download the latest release of Entropy (which is Entropy 1.0 at the time of writing), extract the file and enter the directory:
+
+    # wget https://github.com/KIKIRPA/Entropy/archive/v1.0.tar.gz
+    # tar -xvzf v1.0.tar.gz
+    # cd Entropy-1.0
+
+Alternatively, download the latest development version of Entropy from GitHub. BE AWARE THAT THE DEVELOPMENT VERSION CAN BE UNSTABLE AND BROKEN AT ANY TIME.
 
     # git clone https://github.com/KIKIRPA/Entropy
+    # cd Entropy
 
 Entropy has a basic setup script, that will aid you in installing, configuring and updating the software. It has been tested on different Linux distributions. By default, it will launch in an interactive mode and the default installation paths will be suitable for recent versions of Ubuntu. If you have another distribution, or your Ubuntu box already runs other web services, you might have to change the installation paths ("privpath" and "pubpath") and the group name of the apache server ("htgroup"). These can be set during the interactive mode, or can be preconfigured in a configuration file; an example of such a file tailored for Arch Linux is found in "conf.arch.example.json". 
 
 The following instructions will install Entropy in the default paths on Ubuntu 18.04:
 
-    # cd Entropy
     # php setup.php
 
 The setup script will guide you through the installation and configuration. Default values for the questions are between square brackets; if enter is pressed without response, this default value will be used.
