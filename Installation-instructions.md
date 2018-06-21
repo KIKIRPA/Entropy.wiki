@@ -59,6 +59,11 @@ Entropy has a basic setup script, that will aid you in installing, configuring a
 
 The following instructions will install Entropy in the default paths on Ubuntu 18.04:
 
-    # php setup.php
+    # sudo php setup.php
 
 The setup script will guide you through the installation and configuration. Default values for the questions are between square brackets; if enter is pressed without response, this default value will be used.
+
+After this installation, Entropy should be fully functional.
+You can try to connect to Entropy from another computer connected to the same network. If the Entropy server has not been configured for DNS, you will need to point your browser to the IP address of the Entropy server, e.g. "https://192.168.0.5". To find this IP address, the following command on the server will give you one or more addresses.
+
+    # hostname -I 
