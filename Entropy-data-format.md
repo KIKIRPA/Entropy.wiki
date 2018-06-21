@@ -89,7 +89,7 @@ The `data` field is **optional** (but highly recommended), but **cannot be used 
 
 ## DATALINK
 
-Entropy and most likely the server hardware are not equipped for converting and consulting enormous datasets. The `datalink` field is used to link to very large data cubes, instead of including the data in the Entropy data file. This **optional** field must contain a (stable) **URL to the data file** located on the same web server or on an accessible external server. Entropy will not upload, open or convert this data, and will not check for the availability of the data file.
+Entropy and most likely the server hardware are not equipped for converting and consulting enormous datasets. The `datalink` field is used to link to very large data cubes, instead of including the data in the Entropy data file. This **optional** field must contain a (stable) **link to the data file**, which is either a file path relative to the storage directory (a system-wide setting of Entropy), or a HTTP(S) URL to the same or an external web server. Entropy will not upload, open or convert this data, and will not check for the availability of the data file.
 
 Using `datalink` reduces Entropy to a metadata database, merely linking to the actual datasets. Since Entropy will not open the linked data files, there is no viewer for previewing the complete data on the web interface. This can be compensated by adding partial data into `data`, such as an extracted two-dimensional graphic or one or more images. Entropy's data view page will display the images, the metadata and the link to the complete data file.
 
