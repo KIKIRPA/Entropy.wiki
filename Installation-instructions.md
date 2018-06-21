@@ -1,8 +1,8 @@
 # Introduction
 
-These installation instructions are based on a fresh and fully updated install of Ubuntu Server 18.04 LTS and should work on any other Ubuntu 18.04 flavor and most likely identical on more recent versions of Ubuntu. Installation on other Linux distributions is evidently possible as well - my development platform is Arch Linux and has a running instance of Entropy. Although untested, it should be possible to run Entropy on every operating system, including Windows, as long as Apache2, php7 and php-mcrypt are installed and configured. Webservers other than Apache2 should work too, as long as they support https and php.
+These installation instructions are based on a fresh and fully updated install of Ubuntu Server 18.04 LTS and should work on any other Ubuntu 18.04 flavor and most likely identical on more recent versions of Ubuntu. Installation on other Linux distributions is evidently possible as well - my development platform is Arch Linux and has a running instance of Entropy. Although untested, it should be possible to run Entropy on every operating system, including Windows, as long as Apache 2.x and php 7.x are installed and configured. Webservers other than Apache2 should work too, as long as they support https and php.
 
-Ubuntu Server has been chosen for this guide, because of its ease of configuration. Nevertheless, some experience with Linux and the command prompt is required in order to use this guide. Apache, PHP and sendmail are packages with numerous possibilities; only those that are required for a basic usage for Entropy are covered in this guide. For more in-depth information, please consult [this tutorial](https://www.howtoforge.com/tutorial/install-apache-with-php-and-mysql-on-ubuntu-16-04-lamp) and the support pages of the respective projects.
+Ubuntu Server has been chosen for this guide, because of its ease of configuration. Nevertheless, some experience with Linux and the command prompt is required in order to use this guide. Apache, php and the optional sendmail are packages with numerous possibilities; only those that are required for a basic usage for Entropy are covered in this guide. For more in-depth information, please consult [this tutorial](https://www.howtoforge.com/tutorial/install-apache-with-php-and-mysql-on-ubuntu-16-04-lamp) and the support pages of the respective projects.
 
 This is a quick set-up guide for Entropy, based on a virgin test environment. Do not use this guide if you plan to install Entropy on a production server that runs other services within your organisation. More profound configuration might be necessary in order to run the services concurrently and more secure.
 
@@ -40,18 +40,12 @@ Install PHP and the PHP-apache module
 
 # 3. E-mail (optional)
 
-Entropy sends out e-mails for several reasons: alerts to the system administrator, 2-factor login codes to users (if enabled)... This step is optional - Entropy will work without - but highly recommended in order to be notified of errors or possible security threats. The installation of a full-option SMTP server is outside the scope of this installation instructions, and is most likely not wanted on a web server.
-
-    # sudo apt install postfix
-
-After installation, a configuration wizard will show up. Depending on your requirements, you can configure postfix using this wizard. As an alternative, you can configure postfix to relay all messages to a third party SMTP server, e.g. a gmail address. To do this, choose "No configuration" in the wizard, and follow the instructions in [this blog post](http://mhawthorne.net/posts/postfix-configuring-gmail-as-relay.html)
+Entropy sends out e-mails for several reasons: alerts to the system administrator, 2-factor login codes to users (if enabled)... This step is optional - Entropy will work without - but recommended in order to be notified of errors or possible security threats. The installation of an SMTP server is outside the scope of this installation instructions. There are a number of guides on the internet that can be useful: e.g. [[1]](https://www.hiroom2.com/2018/05/06/ubuntu-1804-postfix-en/), [[2]](https://devanswers.co/configure-postfix-to-use-gmail-smtp-on-ubuntu-16-04-digitalocean-droplet/)
 
 # 4. Entropy
 
 Download the latest development version of Entropy from GitHub into a temporary directory.
 
-    # mkdir ~/temp
-    # cd ~/temp
     # git clone https://github.com/KIKIRPA/Entropy
 
 Entropy has a basic setup script, that will aid you in installing, configuring and updating the software. It has been tested on different Linux distributions. By default, it will launch in an interactive mode and the default installation paths will be suitable for recent versions of Ubuntu. If you have another distribution, or your Ubuntu box already runs other web services, you might have to change the installation paths ("privpath" and "pubpath") and the group name of the apache server ("htgroup"). These can be set during the interactive mode, or can be preconfigured in a configuration file; an example of such a file tailored for Arch Linux is found in "conf.arch.example.json". 
@@ -60,3 +54,5 @@ The following instructions will install Entropy in the default paths on Ubuntu 1
 
     # cd Entropy
     # php setup.php
+
+The setup script will guide you through the installation and configuration. Default values for the questions are between square brackets; if enter is pressed without response, this default value will be used.
