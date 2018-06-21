@@ -64,6 +64,11 @@ The following instructions will install Entropy in the default paths on Ubuntu 1
 The setup script will guide you through the installation and configuration. Default values for the questions are between square brackets; if enter is pressed without response, this default value will be used.
 
 After this installation, Entropy should be fully functional.
+
+# 4. Testing: connect the Entropy server
+
 You can try to connect to Entropy from another computer connected to the same network. If the Entropy server has not been configured for DNS, you will need to point your browser to the IP address of the Entropy server, e.g. "https://192.168.0.5". To find this IP address, the following command on the server will give you one or more addresses.
 
     # hostname -I 
+
+If a self-signed certificate was used when configuring HTTPS on Apache, you will be greeted with a warning, telling you this connection is unsafe. As this set-up is only for evaluation and demonstration purposes, it is safe to accept the certificate. If you plan to deploy Entropy as a production tool on the internet, please consider configuring certificates issued by a trusted third party.
