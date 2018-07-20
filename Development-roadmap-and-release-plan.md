@@ -10,8 +10,8 @@
 - ~~Support linked datasets [#28](https://github.com/KIKIRPA/Entropy/issues/28)~~
 - ~~Viewer for static images~~
 - ~~Replace reCaptcha MailHide (discontinued) [#57](https://github.com/KIKIRPA/Entropy/issues/57)~~
-- Serve images and linked data from outside the webroot
-- implement attachments
+- ~~Serve images and linked data from outside the webroot~~
+- ~~implement attachments~~
 - remove the binfiles upload feature
 
 ### M1.2
