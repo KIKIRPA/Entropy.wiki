@@ -6,7 +6,7 @@
 - Mass import of data (metadata supplied as comma-separated-values file)
 - Terms of usage / licensing on measurement, library and repository levels
 
-### M1.1
+### M1.1 (Summer 2018)
 - Support linked datasets ~~[#28](https://github.com/KIKIRPA/Entropy/issues/28)~~
 - Viewer for static images ~~[#72](https://github.com/KIKIRPA/Entropy/issues/72)~~
 - Replace reCaptcha MailHide (discontinued) ~~[#57](https://github.com/KIKIRPA/Entropy/issues/57)~~
@@ -14,7 +14,7 @@
 - implement attachments ~~[#71](https://github.com/KIKIRPA/Entropy/issues/71)~~
 - depreciate the binfiles upload feature [#74](https://github.com/KIKIRPA/Entropy/issues/74)
 
-### M1.2
+### M1.2 (Q4 2018?)
 - prevent overflowing of the main navigation menu [#58](https://github.com/KIKIRPA/Entropy/issues/58)
 - prevent overflowing of the dataset tabs [#59](https://github.com/KIKIRPA/Entropy/issues/59)
 - sticky footer[#70](https://github.com/KIKIRPA/Entropy/issues/70)
