@@ -8,11 +8,11 @@
 
 ### M1.1
 - Support linked datasets ~~[#28](https://github.com/KIKIRPA/Entropy/issues/28)~~
-- ~~Viewer for static images~~
+- Viewer for static images ~~[#72](https://github.com/KIKIRPA/Entropy/issues/72)~~
 - Replace reCaptcha MailHide (discontinued) ~~[#57](https://github.com/KIKIRPA/Entropy/issues/57)~~
-- ~~Serve images and linked data from outside the webroot~~
+- Serve images and linked data from outside the webroot ~~[#73](https://github.com/KIKIRPA/Entropy/issues/73)~~
 - implement attachments ~~[#71](https://github.com/KIKIRPA/Entropy/issues/71)~~
-- depreciate the binfiles upload feature
+- depreciate the binfiles upload feature [#74](https://github.com/KIKIRPA/Entropy/issues/74)
 
 ### M1.2
 - prevent overflowing of the main navigation menu [#58](https://github.com/KIKIRPA/Entropy/issues/58)
