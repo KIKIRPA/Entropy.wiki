@@ -12,11 +12,12 @@
 - ~~Replace reCaptcha MailHide (discontinued) [#57](https://github.com/KIKIRPA/Entropy/issues/57)~~
 - ~~Serve images and linked data from outside the webroot~~
 - ~~implement attachments~~
-- remove the binfiles upload feature
+- depreciate the binfiles upload feature
 
 ### M1.2
 - prevent overflowing of the main navigation menu [#58](https://github.com/KIKIRPA/Entropy/issues/58)
 - prevent overflowing of the dataset tabs [#59](https://github.com/KIKIRPA/Entropy/issues/59)
+- sticky footer[#70](https://github.com/KIKIRPA/Entropy/issues/70)
 
 ### M1.3
 - create a measurement class [#47](https://github.com/KIKIRPA/Entropy/issues/47)
