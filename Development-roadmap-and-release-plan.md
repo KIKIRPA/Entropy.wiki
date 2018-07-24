@@ -7,11 +7,11 @@
 - Terms of usage / licensing on measurement, library and repository levels
 
 ### M1.1
-- ~~Support linked datasets [#28](https://github.com/KIKIRPA/Entropy/issues/28)~~
+- Support linked datasets ~~[#28](https://github.com/KIKIRPA/Entropy/issues/28)~~
 - ~~Viewer for static images~~
-- ~~Replace reCaptcha MailHide (discontinued) [#57](https://github.com/KIKIRPA/Entropy/issues/57)~~
+- Replace reCaptcha MailHide (discontinued) ~~[#57](https://github.com/KIKIRPA/Entropy/issues/57)~~
 - ~~Serve images and linked data from outside the webroot~~
-- ~~implement attachments~~
+- implement attachments ~~[#71](https://github.com/KIKIRPA/Entropy/issues/71)~~
 - depreciate the binfiles upload feature
 
 ### M1.2
