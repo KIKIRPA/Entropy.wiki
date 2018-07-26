@@ -1,9 +1,10 @@
-**Specification 1.1**
+**Specification 1.1.1**
 
 Changelog:
 * 2018-03-22 v1.0
 * 2018-03-29 v1.0.1: correcting some typographical errors
 * 2018-06-18 v1.1: images data accepts wildcards + corrections
+* 2018-07-26 v1.1.1: update the attachments section, and some refinements on images data
 
 _Note: currently Entropy does not yet fully comply with these specifications. The actual purpose of this document is to create unambiguous guidelines for future development._
 
@@ -83,13 +84,13 @@ Each of the datasets must in turn be subdivided (e.g. `datasets:default:meta`). 
 The `data` field contains the numerical data of the measurement, the raw and unannotated series of numbers. The format in which these are supplied depends on the ´viewer´ property of the datatype, as defined in the datatypes configuration file. At this moment, only two viewers are implemented or planned: two-dimensional `xy` data (e.g. spectra, mass spectra, etc) and `images`. 
 - The `xy` viewer expects data represented as a series of couples of x and y values. In practice, the `data` field is subdivided into unnamed subfields, which in turn contain unnamed subfield with the x and y values, as floating-point numbers. 
    **Note:** It would be advisable to support named subfields (`x` and `y`) as well. Also alternative ways of storing these data should be considered: e.g. separate `x` and `y` series, with the possibility to store a common `x` series in the main `data` field and distinct `y` series in different datasets. Or more compact formats (like those in described in the JCAMP-DX specifications)
-- The `images` viewer expects an (named or unnamed subfields) list of images. The values can be file paths relative to the storage directory, which is a system-wide setting of Entropy, or a HTTP(S) URL to the same or an external web server. It is possible to use wildcards (* and ?) in the path; this can be used to add a whole series of images in a single entry.
+- The `images` viewer expects an (named or unnamed subfields) list of images. The values can be file paths relative to the storage directory, which is a system-wide setting of Entropy, or an absolute HTTP(S) URL to the same or an external web server. In the case of file paths (not URLs) wildcards (*, ?) can be used to add a whole series of images in a single entry.
 
 The `data` field is **optional** (but highly recommended), but **cannot be used as a main field in conjunction with a `dataset` field** (if set on both levels, the dataset-specific values will be used).
 
 ## DATALINK
 
-Entropy and most likely the server hardware are not equipped for converting and consulting enormous datasets. The `datalink` field is used to link to very large data cubes, instead of including the data in the Entropy data file. This **optional** field must contain a (stable) **link to the data file**, which is either a file path relative to the storage directory (a system-wide setting of Entropy), or a HTTP(S) URL to the same or an external web server. Entropy will not upload, open or convert this data, and will not check for the availability of the data file.
+Entropy and most likely the server hardware are not equipped for converting and consulting enormous datasets. The `datalink` field is used to link to very large data cubes, instead of including the data in the Entropy data file. This **optional** field must contain a **link to the data file**, which is either a file path relative to the storage directory (a system-wide setting of Entropy), or an absolute HTTP(S) URL to the same or an external web server. Entropy will not upload, open or convert this data, and will not check for the availability of the data file. In the case of file paths (not URLs) wildcards (*, ?) can be used to make multiple files or complete directories available.
 
 Using `datalink` reduces Entropy to a metadata database, merely linking to the actual datasets. Since Entropy will not open the linked data files, there is no viewer for previewing the complete data on the web interface. This can be compensated by adding partial data into `data`, such as an extracted two-dimensional graphic or one or more images. Entropy's data view page will display the images, the metadata and the link to the complete data file.
 
@@ -111,11 +112,11 @@ An untested implementation is available for the `xy` viewer. Annotations are sto
 
 The `annotations` field is **optional**, and **cannot be used as a main field in conjunction with a `dataset` field** (if set on both levels, dataset-specific annotations will be used).  
 
-## ATTACHMENTS (future)
+## ATTACHMENTS
 
-Future versions of Entropy will have the possibility to store attachments, such as binary files and supporting information (pdf, word files etc.). It will be possible to store links to these uploaded files as an unnamed list of subfields in the `attachments` field. This main field is **optional**, and attachments defined in individual datasets will be merged with this list.
+Entropy has the possibility to link to attachments, such as binary files and supporting information (pdf, word files etc.). The `attachments` field stores links to these uploaded files as a (named or unnamed) list of subfields in the `attachments` field. This main field is **optional**, and attachments defined in individual datasets will be merged with this list.
 
-**Note:** currently the `attachments` field are not yet supported. Attachments (currently named 'binary files' or 'supplementary files') can be uploaded and stored within Entropy. These files are not linked from within the Entropy data files, but stored in a directory with the same `id`. 
+**Note:** During the mass upload process, 'supplementary files' can be uploaded. This is a different approach, in which files are uploaded, stored and managed by Entropy. These files are not linked from within the Entropy data files, but stored in a directory with the same `id`. This function is depreciated since Entropy v1.1 and will eventually be removed.
 
 ## OPTIONS
 
