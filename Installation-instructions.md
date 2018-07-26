@@ -48,11 +48,11 @@ Entropy sends out e-mails for several reasons: alerts to the system administrato
 
 # 4. Entropy
 
-Download the latest [release](https://github.com/KIKIRPA/Entropy/releases) of Entropy (which is Entropy 1.0 at the time of writing), extract the file and enter the directory:
+Download the latest [release](https://github.com/KIKIRPA/Entropy/releases) of Entropy (which is Entropy 1.1 at the time of writing), extract the file and enter the directory:
 
-    # wget https://github.com/KIKIRPA/Entropy/archive/v1.0.tar.gz
-    # tar -xvzf v1.0.tar.gz
-    # cd Entropy-1.0
+    # wget https://github.com/KIKIRPA/Entropy/archive/v1.1.tar.gz
+    # tar -xvzf v1.1.tar.gz
+    # cd Entropy-1.1
 
 Alternatively, download the latest development version of Entropy from GitHub. BE AWARE THAT THE DEVELOPMENT VERSION CAN BE UNSTABLE AND BROKEN AT ANY TIME.
 
