@@ -6,7 +6,7 @@
 - Mass import of data (metadata supplied as comma-separated-values file)
 - Terms of usage / licensing on measurement, library and repository levels
 
-### M1.1 (Summer 2018)
+### [v1.1](https://github.com/KIKIRPA/Entropy/releases/tag/v1.1) (26 July 2018)
 - Support linked datasets ~~[#28](https://github.com/KIKIRPA/Entropy/issues/28)~~
 - Viewer for static images ~~[#72](https://github.com/KIKIRPA/Entropy/issues/72)~~
 - Replace reCaptcha MailHide (discontinued) ~~[#57](https://github.com/KIKIRPA/Entropy/issues/57)~~
