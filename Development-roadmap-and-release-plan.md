@@ -16,6 +16,7 @@
 - sticky footer ~~[#70](https://github.com/KIKIRPA/Entropy/issues/70)~~
 
 ### M1.2 (Q4 2018?)
+- storage module [#81](https://github.com/KIKIRPA/Entropy/issues/81)
 - prevent overflowing of the main navigation menu [#58](https://github.com/KIKIRPA/Entropy/issues/58)
 - prevent overflowing of the dataset tabs [#59](https://github.com/KIKIRPA/Entropy/issues/59)
 - improved images viewer [#75](https://github.com/KIKIRPA/Entropy/issues/75)
